@@ -293,6 +293,13 @@ def probe_product_service(product, unit_state):
                 json.dumps(mcp, sort_keys=True, separators=(",", ":")).encode()
             ).hexdigest()
         elif kind == "http_get":
+            expected = product.get("expected_status", [200])
+            # Validate the policy before attempting network access. Invalid status
+            # contracts fail deterministically even when no local listener exists.
+            if (not isinstance(expected, list) or not expected
+                    or any(type(code) is not int or not 200 <= code < 300
+                           for code in expected)):
+                raise ValueError("expected_status_must_contain_only_2xx_codes")
             path = product.get("probe_path")
             if (not isinstance(path, str) or not path.startswith("/")
                     or path.startswith("//") or ".." in path.split("/")
@@ -308,13 +315,7 @@ def probe_product_service(product, unit_state):
                 })
                 response = conn.getresponse()
                 body = response.read(MAX_BODY_BYTES)
-                expected = product.get("expected_status", [200])
-                # A non-2xx response can never establish liveness/interface success,
-                # even if a stale configuration lists 404/401/etc. as "expected".
-                if (not isinstance(expected, list) or not expected
-                        or any(type(code) is not int or not 200 <= code < 300
-                               for code in expected)):
-                    raise ValueError("expected_status_must_contain_only_2xx_codes")
+                # A non-2xx response can never establish liveness/interface success.
                 passed = 200 <= response.status < 300 and response.status in expected
                 record.update({
                     "status": "passed" if passed else "failed",

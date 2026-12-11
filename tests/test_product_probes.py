@@ -142,12 +142,14 @@ class ProductProbeTests(unittest.TestCase):
                 "unit_config": str(unit), "probe_kind": "http_get",
                 "probe_path": "/", "expected_status": [404],
             }
-            result = p.probe_product_service(product, {
-                "active_state": "active", "sub_state": "running", "main_pid": 123
-            })
+            with patch.object(p.http.client, "HTTPConnection") as connection:
+                result = p.probe_product_service(product, {
+                    "active_state": "active", "sub_state": "running", "main_pid": 123
+                })
             self.assertEqual(result["status"], "failed")
             self.assertEqual(result["error_type"], "ValueError")
             self.assertNotEqual(result["status"], "passed")
+            connection.assert_not_called()
 
     def test_http_404_with_2xx_contract_is_failed(self):
         with tempfile.TemporaryDirectory() as td:
