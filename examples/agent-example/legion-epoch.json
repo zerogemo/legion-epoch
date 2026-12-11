@@ -1,0 +1,10 @@
+{
+  "schema": "legion-epoch-agent/0.1",
+  "id": "agent-example",
+  "version": "0.1.0",
+  "entrypoint": "agent.py",
+  "units": ["agent-example.service"],
+  "capabilities": ["document_classification", "customer_support"],
+  "contracts": {"input": "json", "output": "json"},
+  "permissions": {"network": false, "filesystem_write": false, "service_control": false}
+}

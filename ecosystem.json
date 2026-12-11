@@ -1,0 +1,24 @@
+{
+  "schema": "legion-epoch-ecosystem/0.1",
+  "name": "demo-host",
+  "policy": {
+    "restart_warning": 5,
+    "overlap_threshold": 0.85,
+    "minimum_verified_runs_for_canary": 3,
+    "minimum_independent_observers": 2,
+    "retirement_requires_value_evidence": true,
+    "production_mutations_enabled": false,
+    "collection_interval_minutes": 15
+  },
+  "strategic_capabilities": [
+    {"id":"fleet_observability","priority":"critical","accepts":["local_inventory"],"require_all":true},
+    {"id":"proof_carrying_telemetry","priority":"critical","accepts":["signed_agent_telemetry"],"require_all":true},
+    {"id":"outcome_quality_measurement","priority":"high","accepts":["signed_agent_outcomes"],"require_all":true},
+    {"id":"capability_composition","priority":"high","accepts":["agent_coordination"],"require_all":true},
+    {"id":"isolated_evolution_cells","priority":"high","accepts":["quarantine_workcell","sandbox_execution"],"require_all":true},
+    {"id":"economic_value_accounting","priority":"critical","accepts":["declared_economic_ledger","verified_outcome_value"],"require_all":true}
+  ],
+  "entities": [
+    {"id":"agent-example","kind":"agent","units":["agent-example.service"],"paths":[],"capabilities":["document_processing","customer_support"]}
+  ]
+}

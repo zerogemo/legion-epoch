@@ -1,0 +1,32 @@
+# LEGION EPOCH Community — Product Positioning
+
+## Category
+Agent ecosystem governance and evidence control plane for self-hosted, heterogeneous agent fleets.
+
+A worker agent performs a task. A super-agent delegates or coordinates tasks. A meta-agent governs the population: identity, capabilities, evidence, lifecycle, risk, and measured value across independent runtimes.
+
+## 0.2 Community capabilities
+- Multi-root project discovery for home and user-configured agent directories.
+- Explicit manifest-based agent enrollment.
+- Systemd runtime observations kept separate from project presence.
+- Declared versus observed capability graph.
+- Append-only SHA-256 evidence ledger.
+- Read-only change plans and evidence-gap reporting.
+- Loopback-only fleet dashboard.
+- Quarantined candidate templates and isolated test workflow.
+
+## Intended users
+- Operators running multiple agent frameworks on Linux.
+- Teams integrating MCP servers and custom agents.
+- AI workflow builders who need fleet visibility before allowing delegation or autonomous changes.
+- Security and SRE teams who need evidence-backed control rather than an agent count inferred from folders.
+
+## Why this differs from an orchestrator
+An orchestrator chooses and invokes workers. EPOCH evaluates whether a worker is known, what it is allowed to claim, which evidence supports it, whether its capabilities overlap, and what lifecycle decisions require review.
+
+## Current limitations
+This is a self-hosted, single-host community release. Enrollment is manifest-based, not a native OpenClaw/Hermes adapter. Runtime observations rely on systemd where configured. There is no multi-host federation, signed task-outcome producer, independent observer quorum, production canary/rollback qualification, hosted multi-tenant service, automatic repair, security certification, SLA, or verified ROI.
+
+## Commercial routes
+- Community release: MIT-licensed source and local self-hosted dashboard.
+- Paid adoption work: a separately scoped fleet baseline or workflow-change acceptance pilot. A local scan is not a security certification or proof of customer ROI.

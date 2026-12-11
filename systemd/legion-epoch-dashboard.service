@@ -1,0 +1,21 @@
+[Unit]
+Description=LEGION EPOCH — loopback-only read-only dashboard
+After=default.target
+
+[Service]
+Type=simple
+WorkingDirectory=%h/legion-epoch
+ExecStart=/usr/bin/python3 -B %h/legion-epoch/dashboard_server.py --host 127.0.0.1 --port 8899
+Restart=on-failure
+RestartSec=5
+Environment=PYTHONDONTWRITEBYTECODE=1
+UMask=0077
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=read-only
+RestrictAddressFamilies=AF_UNIX AF_INET
+TimeoutStopSec=5
+
+[Install]
+WantedBy=default.target

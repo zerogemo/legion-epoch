@@ -1,0 +1,48 @@
+# Install EPOCH Community 0.2.0
+
+## Requirements
+
+- Linux with systemd (Ubuntu 22.04+ recommended).
+- Python 3.10+; core inventory and ledger use the standard library.
+- Bubblewrap (bwrap) for isolated candidate execution.
+- Optional Ollama for local candidate synthesis.
+
+## Setup
+
+    unzip legion-epoch-community-0.2.0.zip
+    cd LEGION_EPOCH_COMMUNITY_0.2.0
+    cp ecosystem.example.json ecosystem.json
+    mkdir -p state workcells/quarantine
+    chmod 700 state workcells workcells/quarantine
+
+Adjust ecosystem.json to your own declared agents and services. Do not copy production secrets into this file.
+
+## Inventory roots
+
+Default roots are HOME plus /mnt/legion/agents when present. Override or extend them with a colon-separated environment variable:
+
+    export LEGION_EPOCH_AGENT_ROOTS="$HOME:/mnt/legion/agents:/opt/agents"
+
+## Run and verify
+
+    python3 -B -m unittest discover -s tests -v
+    python3 -B epoch.py cycle
+    python3 -B epoch.py status
+    python3 -B epoch.py verify
+    python3 -B audit_assets.py --write
+
+The latest audit receipt is saved under state/asset_audit_latest.json; dated receipts are under evidence/reviews/. These are local machine inventory files. Do not publish them without reviewing for host paths and project names.
+
+## Dashboard
+
+Install the included service files in ~/.config/systemd/user/, then:
+
+    systemctl --user daemon-reload
+    systemctl --user enable --now legion-epoch.timer
+    systemctl --user enable --now legion-epoch-dashboard.service
+
+Open http://127.0.0.1:8899/. The dashboard binds to loopback only.
+
+## Candidate isolation
+
+Only use candidate testing where Bubblewrap is installed and the host isolation probes pass. Passing tests do not authorize production promotion. EPOCH leaves production changes to a separate, explicitly authorized deployment process.

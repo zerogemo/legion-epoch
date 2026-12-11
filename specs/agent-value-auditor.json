@@ -1,0 +1,23 @@
+{
+  "schema": "legion-epoch-agent-spec/0.1",
+  "id": "agent-value-auditor",
+  "capability": "value_decision_support",
+  "purpose": "Aggregate revenue, operating cost and declared time-saved measures by agent and period. Compute net contribution. Distinguish owner-declared measurements from independently verified measurements. Positive contribution should be marked VALUE_POSITIVE. Negative declared-only evidence must only produce HUMAN_VALUE_REVIEW. Three consecutive negative periods may produce RETIRE_REVIEW only when every relevant measurement is independently verified. Empty evidence must return NO_MEASUREMENTS. Never infer missing values or automatically retire an agent.",
+  "input_schema": "legion-epoch-value-feed/0.1",
+  "test_cases": [
+    {"name":"no_measurements","input":{"schema":"legion-epoch-value-feed/0.1","measurements":[]},"expect":{"overall":"NO_MEASUREMENTS","agent_count":0}},
+    {"name":"declared_negative_does_not_retire","input":{"measurements":[
+      {"agent_id":"demo-agent","period":"2026-01","revenue_eur":2,"cost_eur":8,"hours_saved_declared":1,"measurement_class":"owner_declared_not_independently_verified"},
+      {"agent_id":"demo-agent","period":"2026-02","revenue_eur":1,"cost_eur":7,"hours_saved_declared":1,"measurement_class":"owner_declared_not_independently_verified"},
+      {"agent_id":"demo-agent","period":"2026-03","revenue_eur":1,"cost_eur":6,"hours_saved_declared":1,"measurement_class":"owner_declared_not_independently_verified"}]},
+      "expect":{"agent_count":1,"agents.0.recommendation":"HUMAN_VALUE_REVIEW","agents.0.measurement_class":"DECLARED_ONLY"}},
+    {"name":"verified_negative_can_request_review","input":{"measurements":[
+      {"agent_id":"demo-agent","period":"2026-01","revenue_eur":1,"cost_eur":8,"hours_saved_declared":0,"measurement_class":"independently_verified"},
+      {"agent_id":"demo-agent","period":"2026-02","revenue_eur":1,"cost_eur":8,"hours_saved_declared":0,"measurement_class":"independently_verified"},
+      {"agent_id":"demo-agent","period":"2026-03","revenue_eur":1,"cost_eur":8,"hours_saved_declared":0,"measurement_class":"independently_verified"}]},
+      "expect":{"agent_count":1,"agents.0.recommendation":"RETIRE_REVIEW"}},
+    {"name":"positive_contribution","input":{"measurements":[
+      {"agent_id":"demo-agent","period":"2026-04","revenue_eur":100,"cost_eur":40,"hours_saved_declared":2,"measurement_class":"owner_declared_not_independently_verified"}]},
+      "expect":{"agent_count":1,"agents.0.net_contribution_eur":60,"agents.0.recommendation":"VALUE_POSITIVE"}}
+  ]
+}

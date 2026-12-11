@@ -1,0 +1,20 @@
+[Unit]
+Description=LEGION EPOCH — read-only Agent Ecosystem Evolution cycle
+After=default.target
+
+[Service]
+Type=oneshot
+WorkingDirectory=%h/legion-epoch
+ExecStart=/usr/bin/python3 -B %h/legion-epoch/epoch.py cycle --quiet
+Environment=PYTHONDONTWRITEBYTECODE=1
+UMask=0077
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=read-only
+ReadWritePaths=%h/legion-epoch/state
+RestrictAddressFamilies=AF_UNIX
+TimeoutStartSec=60
+
+[Install]
+WantedBy=default.target

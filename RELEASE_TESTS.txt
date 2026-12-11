@@ -1,0 +1,19 @@
+LEGION EPOCH COMMUNITY 0.2.0 — RELEASE TEST RECORD
+Date: 2026-12-12
+Runtime: Python 3.10
+Command: PYTHONDONTWRITEBYTECODE=1 python3 -B -m unittest discover -s tests -v
+Result: PASS — 17 tests, 0 failures, 0 errors.
+Additional check: python3 -m py_compile *.py
+Scope: bundled unit tests and syntax checks only. This does not certify native runtime integration, multi-host operation, production repair, external anchoring, security certification, or commercial demand.
+
+Covered:
+- manifest validity and path-escape rejection
+- unobserved runtime is not treated as an available provider
+- evidence ledger integrity and tamper detection
+- read-only production plans
+- multi-root project discovery
+- missing manifest remains unclassified
+- valid manifest enrollment does not imply runtime health
+- duplicate configured identities are not duplicated
+- symlinks and hidden quarantine folders are excluded
+- asset census is read-only and does not claim runtime verification

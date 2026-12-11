@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>LEGION EPOCH — Community Meta-Agent Control Plane</title>
+<link rel="stylesheet" href="/dashboard.css">
+<script src="/dashboard.js" defer></script>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><span class="mark">L</span><span>LEGION <b>EPOCH</b><small>AGENT ECOSYSTEM EVOLUTION PLANE</small></span></div>
+  <div class="right"><span class="local"><i></i> LOCAL CONTROL PLANE</span><button id="refresh">Refresh</button></div>
+</header>
+<main>
+  <section class="hero">
+    <div class="eyebrow">BEYOND THE AGENT. GOVERN THE ECOSYSTEM.</div>
+    <h1>The system that evolves<br><em>the systems that act.</em></h1>
+    <p>Discover capabilities. Prove outcomes. Evolve the fleet. Account for value.</p>
+    <div class="flow"><span>OBSERVE</span><b>→</b><span>PROVE</span><b>→</b><span>EVOLVE</span><b>→</b><span>MEASURE VALUE</span></div>
+  </section>
+  <section class="statusline"><div><span class="dot"></span><span id="system-state">CONNECTING TO LOCAL EPOCH</span></div><div id="stamp">NO SNAPSHOT</div></section>
+  <section class="metrics">
+    <article><label>FLEET ENTITIES</label><strong id="entities">—</strong><small>Declared + discovered assets</small></article>
+    <article><label>DECLARED AGENTS</label><strong id="agents">—</strong><small>Not inferred from folders alone</small></article>
+    <article><label>ACTIVE SERVICES</label><strong id="services">—</strong><small>Systemd state observed</small></article>
+    <article><label>OPEN DECISIONS</label><strong id="decisions">—</strong><small>Proposals only · no mutations</small></article>
+  </section>
+  <section class="section">
+    <div class="sectionhead"><div><div class="eyebrow">01 / CAPABILITY GRAPH</div><h2>What the ecosystem can actually do</h2></div><span class="sub" id="coverage-summary">Awaiting data</span></div>
+    <div class="capabilities" id="capabilities"><div class="empty">Waiting for the first EPOCH snapshot…</div></div>
+  </section>
+  <section class="twocol">
+    <div class="panel"><div class="eyebrow">02 / EVOLUTION QUEUE</div><h2>Proposals requiring evidence</h2><div id="actions" class="actionlist"><div class="empty">No data</div></div></div>
+    <div class="panel"><div class="eyebrow">03 / EVIDENCE BOUNDARY</div><h2>What EPOCH refuses to assume</h2><div id="gaps" class="gaplist"><div class="empty">No data</div></div><div class="policy">PRODUCTION MUTATIONS: <b>DISABLED</b><br>UNKNOWN IS NOT HEALTHY. A PROCESS IS NOT PROOF OF QUALITY.</div></div>
+  </section>
+  <section class="section">
+    <div class="sectionhead"><div><div class="eyebrow">04 / QUARANTINE WORKCELLS</div><h2>New agents must earn promotion</h2></div><span class="sub">TEST → REPEAT → ATTEST → HUMAN GATE → CANARY</span></div>
+    <div class="tablewrap"><table><thead><tr><th>CANDIDATE</th><th>CAPABILITY</th><th>LIFECYCLE</th><th>TEST</th><th>ISOLATION</th></tr></thead><tbody id="candidates"><tr><td colspan="5" class="empty">No candidates</td></tr></tbody></table></div>
+  </section>
+  <section class="section">
+    <div class="sectionhead"><div><div class="eyebrow">05 / RUNTIME REALITY</div><h2>Services are not agents</h2></div><span class="sub">SYSTEMD OBSERVATIONS · NO PROCESS COMMAND LINES</span></div>
+    <div class="tablewrap"><table><thead><tr><th>SCOPE</th><th>UNIT</th><th>STATE</th><th>SUBSTATE</th><th>RESTARTS</th></tr></thead><tbody id="units"><tr><td colspan="5" class="empty">No units</td></tr></tbody></table></div>
+  </section>
+  <section class="section">
+    <div class="sectionhead"><div><div class="eyebrow">06 / PROJECT ASSET CENSUS</div><h2>Folders are not agents</h2></div><span class="sub" id="asset-audit-stamp">AUDIT NOT RUN</span></div>
+    <div class="metrics">
+      <article><label>PROJECT PATHS</label><strong id="asset-total">—</strong><small>Path inventory, not agent count</small></article>
+      <article><label>UNIQUE NAMES</label><strong id="asset-unique">—</strong><small>Duplicate folder names grouped</small></article>
+      <article><label>SOURCE PRESENT</label><strong id="asset-source">—</strong><small>Code found, not executed</small></article>
+      <article><label>UNCLASSIFIED</label><strong id="asset-unknown">—</strong><small>Requires owner review</small></article>
+    </div>
+    <div class="tablewrap"><table><thead><tr><th>INVENTORY ROOT</th><th>PATHS</th><th>CLASSIFICATION COUNTS</th></tr></thead><tbody id="asset-roots"><tr><td colspan="3" class="empty">Run audit_assets.py --write</td></tr></tbody></table></div>
+    <p class="subnote">Read-only metadata census. No project code is executed; manifest and runtime evidence are separate checks.</p>
+  </section>
+  <section class="twocol bottom">
+    <div class="panel"><div class="eyebrow">06 / INTEGRITY</div><h2>Append-only decision ledger</h2><div class="integrity"><strong id="audit-state">—</strong><span id="audit-count">No events</span></div><div class="hash" id="audit-head">No head available</div></div>
+    <div class="panel"><div class="eyebrow">07 / ECONOMIC FEEDBACK</div><h2>Value must be measured</h2><div class="valuegrid"><div><label>DECLARED REVENUE</label><strong id="revenue">Unknown</strong></div><div><label>DECLARED NET</label><strong id="net">Unknown</strong></div><div><label>HOURS SAVED</label><strong id="hours">Unknown</strong></div></div><p class="subnote">Owner-declared entries are labelled as such. No revenue or ROI is inferred from uptime.</p></div>
+  </section>
+  <footer><span>LEGION EPOCH / 0.2.0</span><span>LOCAL ONLY · READ ONLY · EVIDENCE FIRST</span><span id="updated">—</span></footer>
+</main>
+</body>
+</html>
