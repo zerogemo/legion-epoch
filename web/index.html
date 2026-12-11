@@ -50,7 +50,11 @@
       <article><label>UNIQUE NAMES</label><strong id="asset-unique">—</strong><small>Duplicate folder names grouped</small></article>
       <article><label>SOURCE PRESENT</label><strong id="asset-source">—</strong><small>Code found, not executed</small></article>
       <article><label>UNCLASSIFIED</label><strong id="asset-unknown">—</strong><small>Requires owner review</small></article>
+      <article><label>ARCHIVED PROJECTS</label><strong id="asset-archived">—</strong><small>Graveyard, not active agents</small></article>
+      <article><label>QUARANTINED PROJECTS</label><strong id="asset-quarantined">—</strong><small>Not enrolled or executed</small></article>
+      <article><label>ARCHIVED DB INTEGRITY</label><strong id="asset-archive-db">—</strong><small>Read-only SQLite quick checks</small></article>
     </div>
+    <p class="subnote" id="asset-archive-note">Archive and quarantine folders are counted separately from current projects. Similar names are review leads, not proof of duplicates or safe restoration.</p>
     <div class="tablewrap"><table><thead><tr><th>INVENTORY ROOT</th><th>PATHS</th><th>CLASSIFICATION COUNTS</th></tr></thead><tbody id="asset-roots"><tr><td colspan="3" class="empty">Run audit_assets.py --write</td></tr></tbody></table></div>
     <p class="subnote">Read-only metadata census. No project code is executed; manifest and runtime evidence are separate checks.</p>
   </section>
@@ -58,7 +62,7 @@
     <div class="panel"><div class="eyebrow">06 / INTEGRITY</div><h2>Append-only decision ledger</h2><div class="integrity"><strong id="audit-state">—</strong><span id="audit-count">No events</span></div><div class="hash" id="audit-head">No head available</div></div>
     <div class="panel"><div class="eyebrow">07 / ECONOMIC FEEDBACK</div><h2>Value must be measured</h2><div class="valuegrid"><div><label>DECLARED REVENUE</label><strong id="revenue">Unknown</strong></div><div><label>DECLARED NET</label><strong id="net">Unknown</strong></div><div><label>HOURS SAVED</label><strong id="hours">Unknown</strong></div></div><p class="subnote">Owner-declared entries are labelled as such. No revenue or ROI is inferred from uptime.</p></div>
   </section>
-  <footer><span>LEGION EPOCH / 0.3.0</span><span>LOCAL ONLY · READ ONLY · EVIDENCE FIRST</span><span id="updated">—</span></footer>
+  <footer><span>LEGION EPOCH / 0.3.1</span><span>LOCAL ONLY · READ ONLY · EVIDENCE FIRST</span><span id="updated">—</span></footer>
 </main>
 </body>
 </html>

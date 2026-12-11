@@ -54,11 +54,25 @@ function render(d) {
   $("audit-head").textContent = d.audit.head;
   const asset = d.asset_audit || {};
   const ac = asset.classification_counts || {};
+  const archived = asset.archived_roots || [];
+  const quarantined = asset.quarantine_roots || [];
+  const archivedDbOk = archived.reduce((n, r) => n + Number(r.database_integrity_counts?.ok || 0), 0);
+  const archivedDbTotal = archived.reduce((n, r) => n + Number(r.totals?.database_files || 0), 0);
+  const archivedRows = archived.reduce((n, r) => n + Number(r.totals?.database_rows || 0), 0);
   $("asset-audit-stamp").textContent = asset.generated_at ? "SCAN " + new Date(asset.generated_at).toLocaleString() : "AUDIT NOT RUN";
   $("asset-total").textContent = asset.total_paths ?? "—";
   $("asset-unique").textContent = asset.unique_directory_names ?? "—";
   $("asset-source").textContent = ac.SOURCE_PRESENT_UNQUALIFIED ?? "—";
   $("asset-unknown").textContent = ac.PLACEHOLDER_OR_UNKNOWN ?? "—";
+  $("asset-archived").textContent = asset.archived_project_count ?? "—";
+  $("asset-quarantined").textContent = asset.quarantined_project_count ?? "—";
+  $("asset-archive-db").textContent = archivedDbOk + " / " + archivedDbTotal;
+  $("asset-archive-note").textContent =
+    archivedRows.toLocaleString() + " rows preserved across archived DBs. " +
+    archivedDbOk + "/" + archivedDbTotal + " archived SQLite quick checks passed. " +
+    (asset.archived_name_matches_with_current_projects || []).length +
+    " archived names also exist in current roots; name overlap is not proof of duplicate content or a safe restore. " +
+    "Archive and quarantine folders remain excluded from the active agent count.";
   const roots = asset.root_summaries || {};
   $("asset-roots").innerHTML = Object.entries(roots).map(([root, row]) =>
     '<tr><td>' + esc(root) + '</td><td>' + esc(row.path_count) + '</td><td>' +

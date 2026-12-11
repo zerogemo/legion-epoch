@@ -16,6 +16,43 @@ def safe_json(path, limit=5*1024*1024):
         raise ValueError("state_limit")
     return json.loads(raw)
 
+def asset_audit_summary(path: Path) -> dict:
+    if path.is_symlink() or not path.is_file():
+        return {"state": "not_run"}
+    audit = safe_json(path, 2 * 1024 * 1024)
+    def compact(section):
+        return {
+            "project_count": section.get("project_count", 0),
+            "container_directory_count": section.get("container_directory_count", 0),
+            "non_project_directory_count": section.get("non_project_directory_count", 0),
+            "duplicate_directory_names": section.get("duplicate_directory_names", {}),
+            "name_matches_with_current_projects": section.get("name_matches_with_current_projects", []),
+            "roots": [{
+                "path": row.get("path"),
+                "project_count": row.get("project_count", 0),
+                "classification_counts": row.get("classification_counts", {}),
+                "totals": row.get("totals", {}),
+                "database_integrity_counts": row.get("database_integrity_counts", {}),
+                "container_directory_count": row.get("container_directory_count"),
+                "non_project_directory_count": row.get("non_project_directory_count"),
+            } for row in section.get("roots", []) if isinstance(row, dict)]
+        }
+    return {
+        "schema": audit.get("schema"),
+        "generated_at": audit.get("generated_at"),
+        "total_paths": audit.get("total", 0),
+        "unique_directory_names": audit.get("unique_directory_names", 0),
+        "duplicate_name_groups": audit.get("duplicate_name_groups", 0),
+        "classification_counts": audit.get("counts", {}),
+        "root_summaries": audit.get("root_summaries", {}),
+        "archived_summary": compact(audit.get("archived_summary", {})),
+        "quarantine_summary": compact(audit.get("quarantine_summary", {})),
+        "enrollment_performed": audit.get("enrollment_performed", False),
+        "runtime_verification_performed": audit.get("runtime_verification_performed", False),
+        "production_mutations": False,
+    }
+
+
 def dashboard_state():
     cycle = safe_json(core.LATEST)
     snap = cycle["snapshot"]
@@ -28,24 +65,14 @@ def dashboard_state():
     counts = {}
     for row in snap["entities"]:
         counts[row["runtime"]] = counts.get(row["runtime"], 0) + 1
-    asset_audit = None
     asset_path = ROOT / "state" / "asset_audit_latest.json"
-    if asset_path.exists() and not asset_path.is_symlink():
-        try:
-            asset_audit = safe_json(asset_path, 2 * 1024 * 1024)
-        except (OSError, ValueError, TypeError, json.JSONDecodeError):
-            asset_audit = None
+    try:
+        asset_audit = asset_audit_summary(asset_path)
+    except (OSError, ValueError, TypeError, json.JSONDecodeError):
+        asset_audit = {"state": "unavailable"}
     result = {
         "schema": "legion-epoch-dashboard/0.2", "captured_at": cycle["captured_at"],
-        "asset_audit": {
-            "generated_at": asset_audit.get("generated_at"),
-            "total_paths": asset_audit.get("total", 0),
-            "unique_directory_names": asset_audit.get("unique_directory_names", 0),
-            "classification_counts": asset_audit.get("counts", {}),
-            "root_summaries": asset_audit.get("root_summaries", {}),
-            "enrollment_performed": asset_audit.get("enrollment_performed", False),
-            "runtime_verification_performed": asset_audit.get("runtime_verification_performed", False),
-        } if asset_audit else {"state": "not_run"},
+        "asset_audit": asset_audit,
         "cycle_id": cycle["cycle_id"],
         "host": {"platform": snap["host"]["platform"], "hostname": snap["host"]["hostname"],
                  "resources": snap["host"]["resources"]},

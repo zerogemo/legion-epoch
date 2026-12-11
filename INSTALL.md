@@ -1,4 +1,4 @@
-# Install EPOCH Community 0.3.0
+# Install EPOCH Community 0.3.1
 
 ## Requirements
 
@@ -9,8 +9,8 @@
 
 ## Setup
 
-    unzip legion-epoch-community-0.3.0.zip
-    cd LEGION_EPOCH_COMMUNITY_0.3.0
+    unzip legion-epoch-community-0.3.1.zip
+    cd LEGION_EPOCH_COMMUNITY_0.3.1
     cp ecosystem.example.json ecosystem.json
     mkdir -p state workcells/quarantine
     chmod 700 state workcells workcells/quarantine
@@ -56,3 +56,9 @@ Install the optional SDK, then start the local read-only MCP bridge:
     python3 -B mcp_server.py --host 127.0.0.1 --port 8912
 
 Connect the MCP client to the Streamable HTTP endpoint http://127.0.0.1:8912/mcp. The included systemd user-service template assumes the installation folder is ~/legion-epoch and must be copied to ~/.config/systemd/user/legion-epoch-mcp.service. Adjust the install path if needed, reload the user manager and enable it manually. The service must remain loopback-only.
+
+## Archive and quarantine inventory
+
+Run python3 -B audit_assets.py --write to produce the extended asset receipt. It lists current project roots separately from graveyard and quarantine contents; archived SQLite databases are inspected read-only. The process does not restore, execute, move or delete archive entries.
+
+Read AGENT_MODEL.md before adding worker or super-agent manifests. It defines the enrollment, evidence and delegated-authority boundaries.

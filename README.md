@@ -1,8 +1,12 @@
-# LEGION EPOCH Community 0.3.0
+# LEGION EPOCH Community 0.3.1
 
 **An evidence-led control plane for heterogeneous AI-agent fleets.**
 
 EPOCH is not another worker agent. It gives operators a common inventory, capability graph, evidence ledger and lifecycle gate above agents, MCP servers and local services.
+
+## The agent model
+
+Read AGENT_MODEL.md for precise definitions of an agent, super-agent and meta-agent, and the evidence and authority boundaries that EPOCH enforces.
 
 ## What it does
 
@@ -79,3 +83,11 @@ Run locally:
     python3 -B mcp_server.py --host 127.0.0.1 --port 8912
 
 The endpoint is http://127.0.0.1:8912/mcp. A user-level systemd template is included. The bridge has no tools to execute agents, change services, promote candidates or mutate production. Never expose the loopback server directly to the internet.
+
+## Archive and quarantine accounting (0.3.1)
+
+The current-path census is separate from historical graveyard archives and quarantined folders. Archived and quarantined databases receive read-only SQLite quick checks and table-row counts. Folder-name matches with current paths are review leads only; they do not prove content duplication, recovery safety or live functionality. EPOCH never restores, executes or removes archived/quarantined folders automatically.
+
+The MCP project census exposes both current and archived/quarantined workspace counts. It reports name overlaps as review leads only, without restoring archived projects.
+
+Community 0.3.1 includes archive and quarantine accounting. The release test suite currently passes 51 tests; the MCP bridge was also exercised through a local Streamable HTTP client.

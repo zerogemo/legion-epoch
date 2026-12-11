@@ -1,10 +1,10 @@
-LEGION EPOCH COMMUNITY 0.3.0 — RELEASE TEST RECORD
+LEGION EPOCH COMMUNITY 0.3.1 — RELEASE TEST RECORD
 Date: 2026-12-12
 Runtime: Python 3.10
 Command: PYTHONDONTWRITEBYTECODE=1 python3 -B -m unittest discover -s tests -v
-Result: PASS — 26 tests, 0 failures, 0 errors.
-Additional check: python3 -m py_compile *.py
-Scope: bundled unit tests, MCP tool/API checks and syntax checks only. This does not certify native runtime integration, multi-host operation, production repair, external anchoring, security certification, or commercial demand.
+Result: PASS — 51 tests, 0 failures, 0 errors.
+Additional checks: python3 -m py_compile *.py; node --check web/dashboard.js
+Clean-install end-to-end: PASS.
 
 Covered:
 - manifest validity and path-escape rejection
@@ -16,6 +16,17 @@ Covered:
 - valid manifest enrollment does not imply runtime health
 - duplicate configured identities are not duplicated
 - symlinks and hidden quarantine folders are excluded
-- asset census is read-only and does not claim runtime verification
+- read-only archive/quarantine census and SQLite integrity checks
+- MCP status/search/capability/evidence-gaps/census/audit tool contracts
+- loopback bind guard and MCP server tool registration
+- MCP JSON and SSE response parsing
+- negotiated MCP protocol-version handling
 
-MCP release coverage: six tools registered; local Streamable HTTP initialize/list/call smoke; read-only search/status/ledger/census tools tested.
+Clean-install smoke checks:
+- CLI cycle and ledger verification.
+- Two-root asset scan with no enrollment or runtime promotion.
+- Streamable HTTP MCP initialize, tools/list, and all six tool calls.
+- Local read-only dashboard health and /api/state.
+- Archive and quarantine summary exposed separately.
+
+This is a release test record, not a security certification or production SLA.

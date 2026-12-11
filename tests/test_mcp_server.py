@@ -106,6 +106,29 @@ class McpReadOnlyToolsTests(unittest.TestCase):
             "unique_directory_names": 11, "duplicate_name_groups": 1,
             "counts": {"SOURCE_PRESENT_UNQUALIFIED": 7},
             "root_summaries": {"/tmp/fleet": {"path_count": 12}},
+            "archived_summary": {
+                "project_count": 437,
+                "container_directory_count": 440,
+                "non_project_directory_count": 3,
+                "duplicate_directory_names": {},
+                "name_matches_with_current_projects": ["agent-old"],
+                "roots": [{
+                    "path": "/tmp/graveyard", "project_count": 437,
+                    "classification_counts": {"PLACEHOLDER_OR_UNKNOWN": 420},
+                    "totals": {"database_files": 436, "database_rows": 6261},
+                    "database_integrity_counts": {"ok": 436},
+                    "container_directory_count": 440, "non_project_directory_count": 3
+                }]
+            },
+            "quarantine_summary": {
+                "project_count": 23,
+                "roots": [{
+                    "path": "/tmp/quarantine", "project_count": 23,
+                    "classification_counts": {"PLACEHOLDER_OR_UNKNOWN": 22},
+                    "totals": {"database_files": 23, "database_rows": 134},
+                    "database_integrity_counts": {"ok": 23}
+                }]
+            },
             "enrollment_performed": False, "runtime_verification_performed": False
         }), encoding="utf-8")
         (self.root / "state").mkdir()
@@ -114,6 +137,10 @@ class McpReadOnlyToolsTests(unittest.TestCase):
         result = mcp_server.epoch_project_census()
         self.assertEqual(result["total_paths"], 12)
         self.assertEqual(result["duplicate_name_groups"], 1)
+        self.assertEqual(result["archived_project_count"], 437)
+        self.assertEqual(result["archived_container_directory_count"], 440)
+        self.assertEqual(result["archived_roots"][0]["database_integrity_counts"]["ok"], 436)
+        self.assertEqual(result["quarantined_project_count"], 23)
         self.assertFalse(result["enrollment_performed"])
 
     def test_loopback_host_guard(self):

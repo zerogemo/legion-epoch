@@ -30,3 +30,7 @@ Agent manifests are declarations, not attestations. A running systemd unit is no
 ## MCP interface
 
 The optional MCP server binds to 127.0.0.1 only and refuses non-loopback bind addresses. It is read-only and exposes no arbitrary shell, filesystem write, service-control, agent-execution or candidate-promotion tool. Do not put it behind a public reverse proxy or bind it to a public interface. Any remote/federated deployment requires an independently authenticated and authorized transport that is not included in this community release.
+
+## Archive and quarantine inventory
+
+Archive and quarantine inspection is read-only. SQLite connections are opened in read-only mode; the census never restores, executes, moves, deletes or promotes archived and quarantined projects. A name match is not a content-integrity or safe-restoration proof.

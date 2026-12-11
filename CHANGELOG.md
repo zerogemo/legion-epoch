@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.3.1 — 2026-12-12
+
+- Distinguish current agent-project paths from archived graveyard and quarantined projects.
+- Inventory archived and quarantined SQLite databases using read-only quick checks; count table rows, file sizes and placeholder-sized databases.
+- Report archive name overlaps with current paths as review signals, never as proof that an archive is safe to restore.
+- Extend the dashboard and MCP asset-census tool with archive and quarantine summaries.
+- Fix MCP product probes to accept both JSON and SSE response bodies and pass the server-negotiated MCP protocol version.
+- Add regression coverage for archive, quarantine, JSON/SSE MCP transports and protocol-version negotiation.
+
+No archived or quarantined folder is restored, moved, executed, or deleted.
+
 ## 0.3.0 — 2026-12-12
 
 - Add an optional MCP Streamable HTTP interface for local agents and MCP clients.

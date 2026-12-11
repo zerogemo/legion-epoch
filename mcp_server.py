@@ -163,6 +163,18 @@ def epoch_project_census() -> dict[str, Any]:
         return {"state": "not_run", "next_command": "python3 -B audit_assets.py --write",
                 "enrollment_performed": False, "runtime_verification_performed": False}
     audit = read_json(path)
+    archived = audit.get("archived_summary", {})
+    quarantined = audit.get("quarantine_summary", {})
+    def compact_roots(section):
+        return [{
+            "path": row.get("path"),
+            "project_count": row.get("project_count", 0),
+            "classification_counts": row.get("classification_counts", {}),
+            "totals": row.get("totals", {}),
+            "database_integrity_counts": row.get("database_integrity_counts", {}),
+            "container_directory_count": row.get("container_directory_count"),
+            "non_project_directory_count": row.get("non_project_directory_count"),
+        } for row in section.get("roots", []) if isinstance(row, dict)]
     return {
         "schema": audit.get("schema"),
         "generated_at": audit.get("generated_at"),
@@ -171,6 +183,14 @@ def epoch_project_census() -> dict[str, Any]:
         "duplicate_name_groups": audit.get("duplicate_name_groups", 0),
         "classification_counts": audit.get("counts", {}),
         "root_summaries": audit.get("root_summaries", {}),
+        "archived_project_count": archived.get("project_count", 0),
+        "archived_container_directory_count": archived.get("container_directory_count", 0),
+        "archived_non_project_directory_count": archived.get("non_project_directory_count", 0),
+        "archived_duplicate_names": archived.get("duplicate_directory_names", {}),
+        "archived_name_matches_with_current_projects": archived.get("name_matches_with_current_projects", []),
+        "archived_roots": compact_roots(archived),
+        "quarantined_project_count": quarantined.get("project_count", 0),
+        "quarantine_roots": compact_roots(quarantined),
         "enrollment_performed": audit.get("enrollment_performed", False),
         "runtime_verification_performed": audit.get("runtime_verification_performed", False),
         "production_mutations": False

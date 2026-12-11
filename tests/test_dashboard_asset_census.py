@@ -13,18 +13,44 @@ class DashboardAssetCensusTests(unittest.TestCase):
             root = Path(tmp)
             (root / "state").mkdir()
             (root / "state" / "asset_audit_latest.json").write_text(json.dumps({
-                "schema": "legion-epoch-asset-audit/0.2",
+                "schema": "legion-epoch-asset-audit/0.3",
                 "generated_at": "2026-12-12T00:00:00+00:00",
                 "total": 12,
                 "unique_directory_names": 11,
                 "counts": {"SOURCE_PRESENT_UNQUALIFIED": 7, "PLACEHOLDER_OR_UNKNOWN": 5},
                 "root_summaries": {"/tmp/agents": {"path_count": 12, "classification_counts": {"SOURCE_PRESENT_UNQUALIFIED": 7}}},
+                "archived_summary": {
+                    "project_count": 437,
+                    "container_directory_count": 440,
+                    "non_project_directory_count": 3,
+                    "duplicate_directory_names": {},
+                    "name_matches_with_current_projects": ["agent-old"],
+                    "roots": [{
+                        "path": "/tmp/graveyard", "project_count": 437,
+                        "classification_counts": {"PLACEHOLDER_OR_UNKNOWN": 420},
+                        "totals": {"database_files": 436, "database_rows": 6261},
+                        "database_integrity_counts": {"ok": 436},
+                        "container_directory_count": 440, "non_project_directory_count": 3
+                    }]
+                },
+                "quarantine_summary": {
+                    "project_count": 23,
+                    "roots": [{
+                        "path": "/tmp/quarantine", "project_count": 23,
+                        "classification_counts": {"PLACEHOLDER_OR_UNKNOWN": 22},
+                        "totals": {"database_files": 23, "database_rows": 134},
+                        "database_integrity_counts": {"ok": 23}
+                    }]
+                },
                 "enrollment_performed": False,
                 "runtime_verification_performed": False
             }), encoding="utf-8")
-            self.assertTrue((root / "state" / "asset_audit_latest.json").is_file())
-            data = dashboard_server.safe_json(root / "state" / "asset_audit_latest.json")
-            self.assertEqual(data["total"], 12)
+            data = dashboard_server.asset_audit_summary(root / "state" / "asset_audit_latest.json")
+            self.assertEqual(data["total_paths"], 12)
+            self.assertEqual(data["archived_summary"]["project_count"], 437)
+            self.assertEqual(data["archived_summary"]["container_directory_count"], 440)
+            self.assertEqual(data["archived_summary"]["roots"][0]["database_integrity_counts"]["ok"], 436)
+            self.assertEqual(data["quarantine_summary"]["project_count"], 23)
             self.assertFalse(data["enrollment_performed"])
             self.assertFalse(data["runtime_verification_performed"])
 
