@@ -1,0 +1,27 @@
+[Unit]
+Description=LEGION EPOCH — read-only local MCP interface
+After=default.target
+
+[Service]
+Type=simple
+WorkingDirectory=%h/legion-epoch
+ExecStart=/usr/bin/python3 -B %h/legion-epoch/mcp_server.py --host 127.0.0.1 --port 8912
+Environment=PYTHONDONTWRITEBYTECODE=1
+Environment=PYTHONUNBUFFERED=1
+UMask=0077
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=read-only
+ReadOnlyPaths=%h/legion-epoch
+RestrictAddressFamilies=AF_UNIX AF_INET
+IPAddressDeny=any
+IPAddressAllow=127.0.0.1/32
+MemoryMax=128M
+CPUQuota=25%
+TasksMax=16
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=default.target

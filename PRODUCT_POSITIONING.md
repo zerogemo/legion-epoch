@@ -30,3 +30,8 @@ This is a self-hosted, single-host community release. Enrollment is manifest-bas
 ## Commercial routes
 - Community release: MIT-licensed source and local self-hosted dashboard.
 - Paid adoption work: a separately scoped fleet baseline or workflow-change acceptance pilot. A local scan is not a security certification or proof of customer ROI.
+
+
+## MCP integration (0.3.0)
+
+The optional read-only Streamable HTTP bridge exposes six tools to local MCP clients: current fleet status, project search, capability graph, evidence gaps and candidate blockers, asset census, and hash-chain verification. It binds to 127.0.0.1 by default. It does not expose a remote service, tool-execution broker, shell, production control, agent restart, promotion or self-repair interface.

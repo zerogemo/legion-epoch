@@ -1,13 +1,12 @@
 # Changelog
 
-## 0.2.0 — 2026-12-12
+## 0.3.0 — 2026-12-12
 
-- Discover project directories across the home directory and additional roots.
-- Support LEGION_EPOCH_AGENT_ROOTS for multiple, user-configured inventory roots.
-- Keep folders unclassified unless a valid legion-epoch.json manifest is present.
-- Preserve UNOBSERVED for agents without attributable runtime evidence.
-- Add a read-only asset census with path-level classification and duplicate-name reporting.
-- Add regression tests for missing manifests, valid manifests, duplicate identities, hidden folders and symlinks.
-- Add an MIT license and update install/release guidance.
+- Add an optional MCP Streamable HTTP interface for local agents and MCP clients.
+- Add six read-only tools for fleet status, project discovery, capability coverage, evidence gaps, multi-root census and ledger verification.
+- Bind the MCP service to loopback only by default; refuse non-loopback hosts.
+- Add a systemd user-service template with read-only filesystem, no-new-privileges, network and resource restrictions.
+- Add MCP client integration tests and an optional dependency file.
+- Retain multi-root NVMe discovery, explicit manifest enrollment, E1+/E2+ evidence separation and non-mutating governance.
 
-No production mutations, auto-enrollment, auto-repair, auto-promotion or data deletion were added.
+No remote MCP exposure, agent execution, service control, production repair, auto-promotion or data deletion is enabled.

@@ -1,4 +1,4 @@
-# Install EPOCH Community 0.2.0
+# Install EPOCH Community 0.3.0
 
 ## Requirements
 
@@ -9,8 +9,8 @@
 
 ## Setup
 
-    unzip legion-epoch-community-0.2.0.zip
-    cd LEGION_EPOCH_COMMUNITY_0.2.0
+    unzip legion-epoch-community-0.3.0.zip
+    cd LEGION_EPOCH_COMMUNITY_0.3.0
     cp ecosystem.example.json ecosystem.json
     mkdir -p state workcells/quarantine
     chmod 700 state workcells workcells/quarantine
@@ -46,3 +46,13 @@ Open http://127.0.0.1:8899/. The dashboard binds to loopback only.
 ## Candidate isolation
 
 Only use candidate testing where Bubblewrap is installed and the host isolation probes pass. Passing tests do not authorize production promotion. EPOCH leaves production changes to a separate, explicitly authorized deployment process.
+
+
+## MCP client integration (optional)
+
+Install the optional SDK, then start the local read-only MCP bridge:
+
+    python3 -m pip install -r requirements-mcp.txt
+    python3 -B mcp_server.py --host 127.0.0.1 --port 8912
+
+Connect the MCP client to the Streamable HTTP endpoint http://127.0.0.1:8912/mcp. The included systemd user-service template assumes the installation folder is ~/legion-epoch and must be copied to ~/.config/systemd/user/legion-epoch-mcp.service. Adjust the install path if needed, reload the user manager and enable it manually. The service must remain loopback-only.

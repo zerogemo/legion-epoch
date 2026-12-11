@@ -1,0 +1,2 @@
+# Optional MCP interface. The EPOCH CLI and dashboard do not need this dependency.
+mcp>=2.1.1,<3

@@ -1,4 +1,4 @@
-# LEGION EPOCH Community 0.2.0
+# LEGION EPOCH Community 0.3.0
 
 **An evidence-led control plane for heterogeneous AI-agent fleets.**
 
@@ -66,3 +66,16 @@ This is a self-hosted single-host community release. It does not claim native ru
 ## License
 
 MIT. See LICENSE.
+
+
+## Optional MCP interface
+
+Version 0.3 adds a read-only MCP Streamable HTTP bridge with six tools: fleet status, project search, capability graph, evidence gaps, asset census and audit verification. Install the optional dependency with:
+
+    python3 -m pip install -r requirements-mcp.txt
+
+Run locally:
+
+    python3 -B mcp_server.py --host 127.0.0.1 --port 8912
+
+The endpoint is http://127.0.0.1:8912/mcp. A user-level systemd template is included. The bridge has no tools to execute agents, change services, promote candidates or mutate production. Never expose the loopback server directly to the internet.

@@ -25,3 +25,8 @@ Agent manifests are declarations, not attestations. A running systemd unit is no
 - No automatic repairs or autonomous production changes.
 - Bubblewrap is a user-space isolation boundary, not a substitute for a dedicated VM or hardened multi-tenant sandbox.
 - Local model source generation can fail or produce code that does not pass its contract tests.
+
+
+## MCP interface
+
+The optional MCP server binds to 127.0.0.1 only and refuses non-loopback bind addresses. It is read-only and exposes no arbitrary shell, filesystem write, service-control, agent-execution or candidate-promotion tool. Do not put it behind a public reverse proxy or bind it to a public interface. Any remote/federated deployment requires an independently authenticated and authorized transport that is not included in this community release.
