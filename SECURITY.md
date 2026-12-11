@@ -34,3 +34,5 @@ The optional MCP server binds to 127.0.0.1 only and refuses non-loopback bind ad
 ## Archive and quarantine inventory
 
 Archive and quarantine inspection is read-only. SQLite connections are opened in read-only mode; the census never restores, executes, moves, deletes or promotes archived and quarantined projects. A name match is not a content-integrity or safe-restoration proof.
+
+The stdio transport creates no TCP listener. The Streamable HTTP transport is still restricted to loopback addresses and refuses any public/non-loopback bind.

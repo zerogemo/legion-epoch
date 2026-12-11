@@ -243,7 +243,7 @@ class MCPTransportCompatibilityTests(unittest.TestCase):
         initialize = {
             "result": {
                 "protocolVersion": "2025-11-25",
-                "serverInfo": {"name": "legion-epoch", "version": "0.3.1"}
+                "serverInfo": {"name": "legion-epoch", "version": "0.3.2"}
             }
         }
         listed = {"result": {"tools": [

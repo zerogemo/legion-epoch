@@ -21,3 +21,13 @@ No archived or quarantined folder is restored, moved, executed, or deleted.
 - Retain multi-root NVMe discovery, explicit manifest enrollment, E1+/E2+ evidence separation and non-mutating governance.
 
 No remote MCP exposure, agent execution, service control, production repair, auto-promotion or data deletion is enabled.
+
+## 0.3.2 — 2026-12-12
+
+- Add stdio transport for local MCP clients alongside loopback-only Streamable HTTP.
+- Add an example local MCP client configuration.
+- Add transport-selection and non-loopback bind-guard tests.
+- Validate HTTP expected-status policy before connecting to the endpoint, so invalid 404/401-style liveness contracts fail deterministically even when no listener exists.
+- Keep the same six read-only EPOCH MCP tools in both transports.
+
+No network-exposed MCP listener, arbitrary shell, production service control, agent execution or automatic promotion is introduced.

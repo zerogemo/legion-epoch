@@ -96,6 +96,6 @@ No positive ROI or revenue is asserted from a directory, a log line, an agent's 
 
 ## 8. Community release boundary
 
-Community 0.3.1 provides a single-host inventory, manifest-based enrollment, read-only runtime observations, a capability graph, an append-only evidence ledger, a dashboard, archive/quarantine census and six read-only local MCP tools.
+Community 0.3.2 provides a single-host inventory, manifest-based enrollment, read-only runtime observations, a capability graph, an append-only evidence ledger, a dashboard, archive/quarantine census and six read-only local MCP tools.
 
 It does not include native runtime adapters for every framework, multi-host federation, independent signed outcome producers, a quorum of external observers, automatic production repair, automatic promotion, hosted multi-tenancy, security certification or verified ROI.

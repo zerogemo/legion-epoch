@@ -1,7 +1,12 @@
 {
   "mcpServers": {
     "legion-epoch": {
-      "url": "http://127.0.0.1:8912/mcp"
+      "command": "python3",
+      "args": [
+        "/absolute/path/to/LEGION_EPOCH_COMMUNITY_0.3.2/mcp_server.py",
+        "--transport",
+        "stdio"
+      ]
     }
   }
 }

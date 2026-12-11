@@ -206,9 +206,16 @@ def epoch_verify_audit() -> dict[str, Any]:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="LEGION EPOCH read-only MCP interface")
+    parser.add_argument(
+        "--transport", choices=("stdio", "streamable-http"), default="streamable-http",
+        help="stdio for local MCP clients; streamable-http for a local loopback endpoint"
+    )
     parser.add_argument("--host", default="127.0.0.1")
     parser.add_argument("--port", type=int, default=8912)
     args = parser.parse_args()
+    if args.transport == "stdio":
+        server.run(transport="stdio")
+        return
     if not ipaddress.ip_address(args.host).is_loopback or not 1024 <= args.port <= 65535:
         parser.error("MCP server must bind to loopback and an unprivileged port")
     server.run(transport="streamable-http", host=args.host, port=args.port,

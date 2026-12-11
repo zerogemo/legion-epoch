@@ -1,4 +1,4 @@
-# LEGION EPOCH Community 0.3.1
+# LEGION EPOCH Community 0.3.2
 
 **An evidence-led control plane for heterogeneous AI-agent fleets.**
 
@@ -84,10 +84,22 @@ Run locally:
 
 The endpoint is http://127.0.0.1:8912/mcp. A user-level systemd template is included. The bridge has no tools to execute agents, change services, promote candidates or mutate production. Never expose the loopback server directly to the internet.
 
-## Archive and quarantine accounting (0.3.1)
+## Archive and quarantine accounting (0.3.2)
 
 The current-path census is separate from historical graveyard archives and quarantined folders. Archived and quarantined databases receive read-only SQLite quick checks and table-row counts. Folder-name matches with current paths are review leads only; they do not prove content duplication, recovery safety or live functionality. EPOCH never restores, executes or removes archived/quarantined folders automatically.
 
 The MCP project census exposes both current and archived/quarantined workspace counts. It reports name overlaps as review leads only, without restoring archived projects.
 
-Community 0.3.1 includes archive and quarantine accounting. The release test suite currently passes 51 tests; the MCP bridge was also exercised through a local Streamable HTTP client.
+Community 0.3.2 includes archive and quarantine accounting. The release test suite currently passes 53 tests; the MCP bridge was also exercised through a local Streamable HTTP client.
+
+## MCP transport choices (0.3.2)
+
+For local MCP clients such as Claude Desktop, Cursor or a local agent runtime, prefer stdio. Example client configuration is included in MCP_CLIENT_CONFIG_EXAMPLE.json:
+
+    python3 -B mcp_server.py --transport stdio
+
+For a separate local MCP client using Streamable HTTP:
+
+    python3 -B mcp_server.py --transport streamable-http --host 127.0.0.1 --port 8912
+
+Both transports expose the same six read-only tools. The HTTP transport refuses non-loopback bind addresses; do not expose port 8912 directly to the internet.

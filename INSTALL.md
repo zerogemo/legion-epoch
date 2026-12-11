@@ -1,4 +1,4 @@
-# Install EPOCH Community 0.3.1
+# Install EPOCH Community 0.3.2
 
 ## Requirements
 
@@ -9,8 +9,8 @@
 
 ## Setup
 
-    unzip legion-epoch-community-0.3.1.zip
-    cd LEGION_EPOCH_COMMUNITY_0.3.1
+    unzip legion-epoch-community-0.3.2.zip
+    cd LEGION_EPOCH_COMMUNITY_0.3.2
     cp ecosystem.example.json ecosystem.json
     mkdir -p state workcells/quarantine
     chmod 700 state workcells workcells/quarantine
@@ -62,3 +62,9 @@ Connect the MCP client to the Streamable HTTP endpoint http://127.0.0.1:8912/mcp
 Run python3 -B audit_assets.py --write to produce the extended asset receipt. It lists current project roots separately from graveyard and quarantine contents; archived SQLite databases are inspected read-only. The process does not restore, execute, move or delete archive entries.
 
 Read AGENT_MODEL.md before adding worker or super-agent manifests. It defines the enrollment, evidence and delegated-authority boundaries.
+
+## Local stdio MCP transport (0.3.2)
+
+Use the bundled MCP_CLIENT_CONFIG_EXAMPLE.json as a template. Replace the example absolute path with the installed mcp_server.py path. This starts an isolated MCP process over stdin/stdout and requires no listening TCP port. It exposes the same six read-only EPOCH tools.
+
+The Streamable HTTP transport remains available on loopback only for clients that require a URL.

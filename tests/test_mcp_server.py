@@ -1,6 +1,7 @@
 import asyncio
 import json
 from pathlib import Path
+import sys
 import tempfile
 import unittest
 from unittest.mock import patch
@@ -146,6 +147,20 @@ class McpReadOnlyToolsTests(unittest.TestCase):
     def test_loopback_host_guard(self):
         self.assertTrue(mcp_server.ipaddress.ip_address("127.0.0.1").is_loopback)
         self.assertFalse(mcp_server.ipaddress.ip_address("0.0.0.0").is_loopback)
+
+    def test_stdio_transport_is_available_for_local_clients(self):
+        with patch.object(mcp_server.server, "run") as run, patch.object(
+            sys, "argv", ["mcp_server.py", "--transport", "stdio"]
+        ):
+            mcp_server.main()
+        run.assert_called_once_with(transport="stdio")
+
+    def test_http_transport_rejects_non_loopback_bind(self):
+        with patch.object(
+            sys, "argv", ["mcp_server.py", "--transport", "streamable-http", "--host", "0.0.0.0"]
+        ):
+            with self.assertRaises(SystemExit):
+                mcp_server.main()
 
 
 if __name__ == "__main__":
