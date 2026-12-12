@@ -219,17 +219,10 @@ def main() -> None:
     )
     args = parser.parse_args()
     if args.epoch_root:
-        candidate = Path(args.epoch_root).expanduser()
-        if not candidate.is_absolute() or candidate.is_symlink() or not candidate.is_dir():
-            parser.error("--epoch-root must be an existing absolute, non-symlink directory")
-        root = candidate.resolve(strict=True)
-        state = root / "state"
-        if state.is_symlink() or not (state / "latest.json").is_file() or not (state / "epoch.sqlite3").is_file():
-            parser.error("--epoch-root must contain state/latest.json and state/epoch.sqlite3")
-        core.ROOT = root
-        core.STATE = state
-        core.DB = state / "epoch.sqlite3"
-        core.LATEST = state / "latest.json"
+        try:
+            core.configure_root(args.epoch_root)
+        except (OSError, RuntimeError, ValueError) as exc:
+            parser.error(str(exc))
     if args.transport == "stdio":
         server.run(transport="stdio")
         return
