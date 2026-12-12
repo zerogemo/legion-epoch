@@ -158,7 +158,7 @@ def epoch_evidence_gaps() -> dict[str, Any]:
     description="Read-only asset census by root, with classification counts and duplicate-name counts. Does not enroll agents or verify runtime."
 )
 def epoch_project_census() -> dict[str, Any]:
-    path = ROOT / "state" / "asset_audit_latest.json"
+    path = core.ROOT / "state" / "asset_audit_latest.json"
     if not path.exists():
         return {"state": "not_run", "next_command": "python3 -B audit_assets.py --write",
                 "enrollment_performed": False, "runtime_verification_performed": False}
@@ -212,7 +212,24 @@ def main() -> None:
     )
     parser.add_argument("--host", default="127.0.0.1")
     parser.add_argument("--port", type=int, default=8912)
+    parser.add_argument(
+        "--epoch-root",
+        default=None,
+        help="Existing EPOCH installation root containing state/latest.json and state/epoch.sqlite3; defaults to this source directory"
+    )
     args = parser.parse_args()
+    if args.epoch_root:
+        candidate = Path(args.epoch_root).expanduser()
+        if not candidate.is_absolute() or candidate.is_symlink() or not candidate.is_dir():
+            parser.error("--epoch-root must be an existing absolute, non-symlink directory")
+        root = candidate.resolve(strict=True)
+        state = root / "state"
+        if state.is_symlink() or not (state / "latest.json").is_file() or not (state / "epoch.sqlite3").is_file():
+            parser.error("--epoch-root must contain state/latest.json and state/epoch.sqlite3")
+        core.ROOT = root
+        core.STATE = state
+        core.DB = state / "epoch.sqlite3"
+        core.LATEST = state / "latest.json"
     if args.transport == "stdio":
         server.run(transport="stdio")
         return
