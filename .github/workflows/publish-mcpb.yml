@@ -2,8 +2,9 @@ name: Publish LEGION EPOCH MCP Bundle
 
 on:
   push:
-    tags:
-      - "mcpb-v*"
+    branches:
+      - "mcpb-release"
+  workflow_dispatch:
 
 permissions:
   contents: write
@@ -20,9 +21,13 @@ jobs:
         shell: bash
         run: |
           VERSION="$(tr -d '\r\n' < VERSION)"
-          TAG_VERSION="${GITHUB_REF_NAME#mcpb-v}"
-          test "$TAG_VERSION" = "$VERSION"
+          TAG="mcpb-v$VERSION"
+          if [[ "$GITHUB_EVENT_NAME" == "push" && "$GITHUB_REF_NAME" != "mcpb-release" ]]; then
+            echo "Refusing unexpected release branch: $GITHUB_REF_NAME" >&2
+            exit 1
+          fi
           echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
           echo "asset=legion-epoch-$VERSION.mcpb" >> "$GITHUB_OUTPUT"
 
       - name: Set up Node
@@ -58,11 +63,17 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create "$GITHUB_REF_NAME" \
-            "dist/${{ steps.meta.outputs.asset }}" \
-            "dist/${{ steps.meta.outputs.asset }}.sha256" \
-            --title "LEGION EPOCH MCP Bundle ${{ steps.meta.outputs.version }}" \
-            --notes-file MCPB_INSTALL.md
+          TAG="${{ steps.meta.outputs.tag }}"
+          ASSET="dist/${{ steps.meta.outputs.asset }}"
+          CHECKSUM="$ASSET.sha256"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" "$ASSET" "$CHECKSUM" --clobber
+          else
+            gh release create "$TAG" "$ASSET" "$CHECKSUM" \
+              --target "$GITHUB_SHA" \
+              --title "LEGION EPOCH MCP Bundle ${{ steps.meta.outputs.version }}" \
+              --notes-file MCPB_INSTALL.md
+          fi
 
       - name: Install pinned official MCP Registry publisher
         run: |
@@ -76,7 +87,7 @@ jobs:
         env:
           VERSION: ${{ steps.meta.outputs.version }}
           ASSET: ${{ steps.meta.outputs.asset }}
-          TAG: ${{ github.ref_name }}
+          TAG: ${{ steps.meta.outputs.tag }}
         run: |
           python - <<'PY'
           import hashlib, json, os
