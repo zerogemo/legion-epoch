@@ -1,6 +1,5 @@
 import json
 from pathlib import Path
-import tomllib
 import unittest
 
 
@@ -27,11 +26,11 @@ class MCPBundleManifestTests(unittest.TestCase):
         self.assertEqual(manifest["compatibility"]["platforms"], ["linux"])
 
     def test_uv_project_declares_only_runtime_dependency(self):
-        project = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))
-        self.assertEqual(project["project"]["name"], "legion-epoch-mcp")
-        self.assertGreaterEqual(project["project"]["requires-python"], ">=3.10")
-        self.assertIn("mcp>=2.1.1,<3", project["project"]["dependencies"])
-        self.assertFalse(project["tool"]["uv"]["package"])
+        project = (ROOT / "pyproject.toml").read_text(encoding="utf-8")
+        self.assertIn('name = "legion-epoch-mcp"', project)
+        self.assertIn('requires-python = ">=3.10"', project)
+        self.assertIn('"mcp>=2.1.1,<3"', project)
+        self.assertIn("package = false", project)
 
     def test_bundle_excludes_host_data_and_development_workspaces(self):
         ignored = (ROOT / ".mcpbignore").read_text(encoding="utf-8")
