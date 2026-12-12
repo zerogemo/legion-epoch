@@ -10,22 +10,37 @@ from pathlib import Path
 from collections import Counter, defaultdict
 import functools, hashlib, json, os, re, shutil, sqlite3, subprocess, time
 
+def _validate_data_root(value) -> Path:
+    candidate = Path(value).expanduser()
+    if not candidate.is_absolute() or candidate.is_symlink() or not candidate.is_dir():
+        raise RuntimeError("EPOCH data root must be an existing absolute, non-symlink directory")
+    root = candidate.resolve(strict=True)
+    state = root / "state"
+    latest = state / "latest.json"
+    database = state / "epoch.sqlite3"
+    if (state.is_symlink() or not state.is_dir()
+            or latest.is_symlink() or not latest.is_file()
+            or database.is_symlink() or not database.is_file()):
+        raise RuntimeError("EPOCH data root must contain regular state/latest.json and state/epoch.sqlite3 files")
+    return root
+
+
+def configure_root(value) -> Path:
+    """Bind the MCP bridge to an existing local EPOCH data directory."""
+    global ROOT, STATE, DB, LATEST
+    root = _validate_data_root(value)
+    ROOT = root
+    STATE = root / "state"
+    DB = STATE / "epoch.sqlite3"
+    LATEST = STATE / "latest.json"
+    return ROOT
+
+
 def _configured_root() -> Path:
     raw = os.environ.get("LEGION_EPOCH_ROOT", "").strip()
     if not raw:
         return Path(__file__).resolve().parent
-    candidate = Path(raw).expanduser()
-    if not candidate.is_absolute() or candidate.is_symlink() or not candidate.is_dir():
-        raise RuntimeError("LEGION_EPOCH_ROOT must be an existing absolute, non-symlink directory")
-    root = candidate.resolve(strict=True)
-    state = root / "state"
-    if state.is_symlink() or not state.is_dir():
-        raise RuntimeError("LEGION_EPOCH_ROOT must contain a real state directory")
-    latest = state / "latest.json"
-    database = state / "epoch.sqlite3"
-    if latest.is_symlink() or not latest.is_file() or database.is_symlink() or not database.is_file():
-        raise RuntimeError("LEGION_EPOCH_ROOT must contain state/latest.json and state/epoch.sqlite3")
-    return root
+    return _validate_data_root(raw)
 
 
 ROOT = _configured_root()
