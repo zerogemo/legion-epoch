@@ -1,0 +1,21 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.zerogemo/legion-epoch",
+  "title": "LEGION EPOCH",
+  "description": "Read-only MCP control plane for AI-agent fleet inventory, capabilities and evidence",
+  "version": "0.3.2",
+  "repository": {
+    "url": "https://github.com/zerogemo/legion-epoch",
+    "source": "github"
+  },
+  "packages": [
+    {
+      "registryType": "mcpb",
+      "identifier": "https://github.com/zerogemo/legion-epoch/releases/download/mcpb-v0.3.2/legion-epoch-0.3.2.mcpb",
+      "fileSha256": "2ac6d3f15d9a13ab02bb74b6157e70d2ccce7c91234cd494d15a2f37424b22aa",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}
