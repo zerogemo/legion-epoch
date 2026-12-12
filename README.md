@@ -103,3 +103,7 @@ For a separate local MCP client using Streamable HTTP:
     python3 -B mcp_server.py --transport streamable-http --host 127.0.0.1 --port 8912
 
 Both transports expose the same six read-only tools. The HTTP transport refuses non-loopback bind addresses; do not expose port 8912 directly to the internet.
+
+## Optional community support
+
+The LEGION EPOCH Community release is MIT-licensed and free to use. Optional pay-what-you-want support helps maintain the project and its public releases: [Support LEGION EPOCH](https://gemmo.gumroad.com/l/acoypt).
