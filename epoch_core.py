@@ -10,7 +10,25 @@ from pathlib import Path
 from collections import Counter, defaultdict
 import functools, hashlib, json, os, re, shutil, sqlite3, subprocess, time
 
-ROOT = Path(__file__).resolve().parent
+def _configured_root() -> Path:
+    raw = os.environ.get("LEGION_EPOCH_ROOT", "").strip()
+    if not raw:
+        return Path(__file__).resolve().parent
+    candidate = Path(raw).expanduser()
+    if not candidate.is_absolute() or candidate.is_symlink() or not candidate.is_dir():
+        raise RuntimeError("LEGION_EPOCH_ROOT must be an existing absolute, non-symlink directory")
+    root = candidate.resolve(strict=True)
+    state = root / "state"
+    if state.is_symlink() or not state.is_dir():
+        raise RuntimeError("LEGION_EPOCH_ROOT must contain a real state directory")
+    latest = state / "latest.json"
+    database = state / "epoch.sqlite3"
+    if latest.is_symlink() or not latest.is_file() or database.is_symlink() or not database.is_file():
+        raise RuntimeError("LEGION_EPOCH_ROOT must contain state/latest.json and state/epoch.sqlite3")
+    return root
+
+
+ROOT = _configured_root()
 STATE = ROOT / "state"
 DB = STATE / "epoch.sqlite3"
 LATEST = STATE / "latest.json"
@@ -500,9 +518,9 @@ def _verify_ledger_cached(path_text, signature):
     return _verify_ledger_uncached(Path(path_text))
 
 
-def verify_ledger(path=DB):
+def verify_ledger(path=None):
     """Verify once per SQLite file version; invalidate whenever DB/WAL bytes change."""
-    database = Path(path)
+    database = Path(path) if path is not None else DB
     return _verify_ledger_cached(str(database), _ledger_file_signature(database))
 
 
