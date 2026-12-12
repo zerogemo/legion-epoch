@@ -104,6 +104,14 @@ For a separate local MCP client using Streamable HTTP:
 
 Both transports expose the same six read-only tools. The HTTP transport refuses non-loopback bind addresses; do not expose port 8912 directly to the internet.
 
+## Official MCP Registry
+
+LEGION EPOCH is published in the [official Model Context Protocol Registry](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.zerogemo%2Flegion-epoch/versions/0.3.2) as `io.github.zerogemo/legion-epoch@0.3.2`.
+
+- [Installable Linux MCPB bundle](https://github.com/zerogemo/legion-epoch/releases/download/mcpb-v0.3.2/legion-epoch-0.3.2.mcpb)
+- [Bundle SHA-256](https://github.com/zerogemo/legion-epoch/releases/download/mcpb-v0.3.2/legion-epoch-0.3.2.mcpb.sha256)
+- [Published server.json](server.json)
+
 ## Installable MCP Bundle (Linux)
 
 LEGION EPOCH can also be installed as a local MCPB extension in hosts that support MCPB 0.4 and the UV runtime. This package connects to an **existing** EPOCH installation; it does not install EPOCH itself or create a fleet.
