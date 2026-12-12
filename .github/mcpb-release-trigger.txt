@@ -1,0 +1,1 @@
+Release trigger for the verified LEGION EPOCH MCPB package. Source release is pinned to the current EPOCH version in VERSION.
