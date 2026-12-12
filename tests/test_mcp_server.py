@@ -54,6 +54,9 @@ class McpReadOnlyToolsTests(unittest.TestCase):
         self.root_patcher = patch.object(mcp_server, "ROOT", self.root)
         self.root_patcher.start()
         self.addCleanup(self.root_patcher.stop)
+        self.core_root_patcher = patch.object(mcp_server.core, "ROOT", self.root)
+        self.core_root_patcher.start()
+        self.addCleanup(self.core_root_patcher.stop)
 
     def test_server_registers_six_read_only_tools(self):
         tools = asyncio.run(mcp_server.server.list_tools())

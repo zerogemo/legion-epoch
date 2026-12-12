@@ -1,0 +1,68 @@
+{
+  "manifest_version": "0.4",
+  "name": "legion-epoch",
+  "version": "0.3.2",
+  "description": "Evidence-led control plane for a self-hosted AI-agent fleet. Read-only MCP tools for inventory, capability coverage and audit evidence.",
+  "author": {
+    "name": "LEGION"
+  },
+  "license": "MIT",
+  "homepage": "https://legion-api.com/epoch/",
+  "server": {
+    "type": "uv",
+    "entry_point": "mcp_server.py",
+    "mcp_config": {
+      "command": "uv",
+      "args": [
+        "run",
+        "--project",
+        "${__dirname}",
+        "python",
+        "${__dirname}/mcp_server.py",
+        "--transport",
+        "stdio",
+        "--epoch-root",
+        "${user_config.epoch_root}"
+      ]
+    }
+  },
+  "user_config": {
+    "epoch_root": {
+      "type": "directory",
+      "title": "LEGION EPOCH data directory",
+      "description": "Select the existing LEGION_EPOCH_V0_1 directory that contains state/latest.json and state/epoch.sqlite3. The MCP tools only read its local evidence.",
+      "required": true
+    }
+  },
+  "compatibility": {
+    "platforms": [
+      "linux"
+    ]
+  },
+  "tools": [
+    {
+      "name": "epoch_status",
+      "description": "Read the latest fleet snapshot, runtime classifications, enrollment counts and audit integrity."
+    },
+    {
+      "name": "epoch_search_projects",
+      "description": "Search discovered projects without treating folders as enrolled or functional agents."
+    },
+    {
+      "name": "epoch_capability_graph",
+      "description": "Read declared and observed providers, capability coverage and overlap candidates."
+    },
+    {
+      "name": "epoch_evidence_gaps",
+      "description": "Read evidence gaps, candidate lifecycle and promotion blockers."
+    },
+    {
+      "name": "epoch_project_census",
+      "description": "Read current, archived and quarantined workspace census. Does not enroll or restore assets."
+    },
+    {
+      "name": "epoch_verify_audit",
+      "description": "Verify the local append-only SHA-256 evidence ledger."
+    }
+  ]
+}

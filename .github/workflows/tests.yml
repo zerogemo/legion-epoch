@@ -19,3 +19,18 @@ jobs:
         run: PYTHONDONTWRITEBYTECODE=1 python -B -m unittest discover -s tests -v
       - name: Byte compilation
         run: python -m py_compile *.py
+      - name: Validate and package MCPB
+        run: |
+          npx --yes @anthropic-ai/mcpb@2.1.2 validate .
+          npx --yes @anthropic-ai/mcpb@2.1.2 pack . /tmp/legion-epoch-test.mcpb
+          python - <<'PY'
+          from zipfile import ZipFile
+          with ZipFile("/tmp/legion-epoch-test.mcpb") as bundle:
+              names = set(bundle.namelist())
+              assert "manifest.json" in names
+              assert "mcp_server.py" in names
+              assert "epoch_core.py" in names
+              assert "pyproject.toml" in names
+              assert not any(name.startswith(("state/", "workcells/", "tests/")) for name in names)
+          print("MCPB archive contents verified; local state and tests are excluded.")
+          PY

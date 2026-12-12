@@ -104,6 +104,17 @@ For a separate local MCP client using Streamable HTTP:
 
 Both transports expose the same six read-only tools. The HTTP transport refuses non-loopback bind addresses; do not expose port 8912 directly to the internet.
 
+## Installable MCP Bundle (Linux)
+
+LEGION EPOCH can also be installed as a local MCPB extension in hosts that support MCPB 0.4 and the UV runtime. This package connects to an **existing** EPOCH installation; it does not install EPOCH itself or create a fleet.
+
+1. Download the `.mcpb` asset from [LEGION EPOCH releases](https://github.com/zerogemo/legion-epoch/releases).
+2. Open it in your MCPB-compatible desktop host.
+3. Select the existing `LEGION_EPOCH_V0_1` directory containing `state/latest.json` and `state/epoch.sqlite3`.
+4. The host starts the six read-only tools over stdio.
+
+The bundle runs on Linux because the EPOCH host inventory relies on Linux and systemd. It excludes EPOCH's state database, agent workcells, credentials, test fixtures and logs. See [MCPB installation and trust boundaries](MCPB_INSTALL.md).
+
 ## Optional community support
 
 The LEGION EPOCH Community release is MIT-licensed and free to use. Optional pay-what-you-want support helps maintain the project and its public releases: [Support LEGION EPOCH](https://gemmo.gumroad.com/l/acoypt?utm_source=github&utm_medium=readme&utm_campaign=epoch_community).

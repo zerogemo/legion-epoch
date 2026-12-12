@@ -1,0 +1,114 @@
+name: Publish LEGION EPOCH MCP Bundle
+
+on:
+  push:
+    tags:
+      - "mcpb-v*"
+
+permissions:
+  contents: write
+  id-token: write
+
+jobs:
+  package-and-publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check release tag matches EPOCH version
+        id: meta
+        shell: bash
+        run: |
+          VERSION="$(tr -d '\r\n' < VERSION)"
+          TAG_VERSION="${GITHUB_REF_NAME#mcpb-v}"
+          test "$TAG_VERSION" = "$VERSION"
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          echo "asset=legion-epoch-$VERSION.mcpb" >> "$GITHUB_OUTPUT"
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Validate MCPB manifest and package
+        run: |
+          npx --yes @anthropic-ai/mcpb@2.1.2 validate .
+          mkdir -p dist
+          npx --yes @anthropic-ai/mcpb@2.1.2 pack . "dist/${{ steps.meta.outputs.asset }}"
+          sha256sum "dist/${{ steps.meta.outputs.asset }}" > "dist/${{ steps.meta.outputs.asset }}.sha256"
+
+      - name: Verify the packaged archive excludes host data
+        run: |
+          python - <<'PY'
+          from zipfile import ZipFile
+          from pathlib import PurePosixPath
+          path = "dist/${{ steps.meta.outputs.asset }}"
+          with ZipFile(path) as archive:
+              names = set(archive.namelist())
+              required = {"manifest.json", "pyproject.toml", "mcp_server.py", "epoch_core.py", "VERSION"}
+              missing = required - names
+              assert not missing, f"Missing required MCPB files: {sorted(missing)}"
+              forbidden = [name for name in names if name.startswith(("state/", "workcells/", "tests/", ".git/"))]
+              assert not forbidden, f"Unexpected host/development data in bundle: {forbidden[:10]}"
+              assert all(not PurePosixPath(name).is_absolute() for name in names)
+          print("MCPB archive structure verified.")
+          PY
+
+      - name: Create GitHub release with MCPB artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" \
+            "dist/${{ steps.meta.outputs.asset }}" \
+            "dist/${{ steps.meta.outputs.asset }}.sha256" \
+            --title "LEGION EPOCH MCP Bundle ${{ steps.meta.outputs.version }}" \
+            --notes-file MCPB_INSTALL.md
+
+      - name: Install pinned official MCP Registry publisher
+        run: |
+          curl -fsSL "https://github.com/modelcontextprotocol/registry/releases/download/v1.8.26/mcp-publisher_linux_amd64.tar.gz" -o /tmp/mcp-publisher.tar.gz
+          echo "0236fbded8db89b856ac1497158895350e29343e57d6106647ee30cd570af2e6  /tmp/mcp-publisher.tar.gz" | sha256sum -c -
+          tar -xzf /tmp/mcp-publisher.tar.gz mcp-publisher
+          chmod +x ./mcp-publisher
+          ./mcp-publisher --help
+
+      - name: Generate and validate official server.json
+        env:
+          VERSION: ${{ steps.meta.outputs.version }}
+          ASSET: ${{ steps.meta.outputs.asset }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          python - <<'PY'
+          import hashlib, json, os
+          from pathlib import Path
+          asset = Path("dist") / os.environ["ASSET"]
+          digest = hashlib.sha256(asset.read_bytes()).hexdigest()
+          version = os.environ["VERSION"]
+          tag = os.environ["TAG"]
+          server = {
+              "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+              "name": "io.github.zerogemo/legion-epoch",
+              "title": "LEGION EPOCH",
+              "description": "Read-only evidence-led control plane for a self-hosted AI-agent fleet: inventory, capability coverage, evidence gaps, candidate lifecycle and audit verification.",
+              "version": version,
+              "repository": {
+                  "url": "https://github.com/zerogemo/legion-epoch",
+                  "source": "github"
+              },
+              "packages": [{
+                  "registryType": "mcpb",
+                  "identifier": f"https://github.com/zerogemo/legion-epoch/releases/download/{tag}/{asset.name}",
+                  "fileSha256": digest,
+                  "transport": {"type": "stdio"}
+              }]
+          }
+          Path("server.json").write_text(json.dumps(server, indent=2) + "\\n", encoding="utf-8")
+          print("MCPB_SHA256=" + digest)
+          PY
+          ./mcp-publisher validate server.json
+
+      - name: Authenticate to official MCP Registry with GitHub OIDC
+        run: ./mcp-publisher login github-oidc
+
+      - name: Publish LEGION EPOCH metadata to official MCP Registry
+        run: ./mcp-publisher publish server.json

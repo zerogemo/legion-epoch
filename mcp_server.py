@@ -158,7 +158,7 @@ def epoch_evidence_gaps() -> dict[str, Any]:
     description="Read-only asset census by root, with classification counts and duplicate-name counts. Does not enroll agents or verify runtime."
 )
 def epoch_project_census() -> dict[str, Any]:
-    path = ROOT / "state" / "asset_audit_latest.json"
+    path = core.ROOT / "state" / "asset_audit_latest.json"
     if not path.exists():
         return {"state": "not_run", "next_command": "python3 -B audit_assets.py --write",
                 "enrollment_performed": False, "runtime_verification_performed": False}
@@ -212,7 +212,17 @@ def main() -> None:
     )
     parser.add_argument("--host", default="127.0.0.1")
     parser.add_argument("--port", type=int, default=8912)
+    parser.add_argument(
+        "--epoch-root",
+        default=None,
+        help="Existing EPOCH installation root containing state/latest.json and state/epoch.sqlite3; defaults to this source directory"
+    )
     args = parser.parse_args()
+    if args.epoch_root:
+        try:
+            core.configure_root(args.epoch_root)
+        except (OSError, RuntimeError, ValueError) as exc:
+            parser.error(str(exc))
     if args.transport == "stdio":
         server.run(transport="stdio")
         return
