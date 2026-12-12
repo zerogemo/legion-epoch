@@ -106,4 +106,4 @@ Both transports expose the same six read-only tools. The HTTP transport refuses 
 
 ## Optional community support
 
-The LEGION EPOCH Community release is MIT-licensed and free to use. Optional pay-what-you-want support helps maintain the project and its public releases: [Support LEGION EPOCH](https://gemmo.gumroad.com/l/acoypt).
+The LEGION EPOCH Community release is MIT-licensed and free to use. Optional pay-what-you-want support helps maintain the project and its public releases: [Support LEGION EPOCH](https://gemmo.gumroad.com/l/acoypt?utm_source=github&utm_medium=readme&utm_campaign=epoch_community).
