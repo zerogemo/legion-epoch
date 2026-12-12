@@ -104,7 +104,7 @@ jobs:
               "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
               "name": "io.github.zerogemo/legion-epoch",
               "title": "LEGION EPOCH",
-              "description": "Read-only evidence-led control plane for a self-hosted AI-agent fleet: inventory, capability coverage, evidence gaps, candidate lifecycle and audit verification.",
+              "description": "Read-only MCP control plane for AI-agent fleet inventory, capabilities and evidence",
               "version": version,
               "repository": {
                   "url": "https://github.com/zerogemo/legion-epoch",
