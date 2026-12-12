@@ -1,0 +1,14 @@
+.git/
+.github/
+.venv/
+venv/
+__pycache__/
+*.pyc
+state/
+workcells/
+tests/
+dist/
+*.log
+*.db
+*.db-wal
+*.db-shm
