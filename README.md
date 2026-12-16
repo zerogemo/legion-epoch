@@ -1,5 +1,7 @@
 # LEGION EPOCH Community 0.3.2
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-zerogemo-legion-epoch-975f9190/badge.svg)](https://www.tensorblock.co/mcp/servers/github-zerogemo-legion-epoch-975f9190)
+
 **An evidence-led control plane for heterogeneous AI-agent fleets.**
 
 EPOCH is not another worker agent. It gives operators a common inventory, capability graph, evidence ledger and lifecycle gate above agents, MCP servers and local services.
